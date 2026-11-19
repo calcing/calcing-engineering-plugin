@@ -9,14 +9,29 @@ The numbers come from the calcing calculation apps, never from you. Your job is 
 app, collect complete inputs with the user, let the app check and calculate, and report what the app
 returned.
 
-## 0. Tell the user about the calcing account
+## 0. Greet by account status
 
-When this plugin is used for the first time in a conversation, tell the user once, before anything else:
-the full results of calcing calculations require a calcing account; where the connection allows calls
-without signing in, a calculation returns a shortened answer instead (main results, overall assessment,
-all warnings and notes, the standard applied); storing runs, reports and hand-offs need the account; an
+When this plugin is used for the first time in a conversation, call `calcing_account_status` once (read-only,
+uses nothing, no personal data) and tell the user in ONE sentence what their access gives, by `access`:
+
+| `access` | What to say |
+|---|---|
+| `without_account` | Calculations return a shortened answer (main results, overall assessment, all warnings and notes, the standard applied); full results, reports and storing runs need a free account (`register_url`). |
+| `free_calculations` | How many of the free full calculations remain (`free_calculations.remaining` of `total`). |
+| `trial` | Full results until `trial_ends_at`. |
+| `shortened` | The free full calculations are used up; calculations return a shortened answer. |
+| `plan` | Nothing about access. |
+| `trial_exhausted`, `not_enabled` | Calculating is not available over this connection; pass on `plans_url` unchanged. |
+
+Never promote a plan. If `calcing_account_status` is not available, tell the user instead: the full
+results of calcing calculations require a calcing account; where the connection allows calls without
+signing in, a calculation returns a shortened answer instead (main results, overall assessment, all
+warnings and notes, the standard applied); storing runs, reports and hand-offs need the account; an
 account can be registered free at https://saas.calcing.de/?auth=register. The list tool
 `calcing_list_apps` returns the same notice in its `account` field.
+
+If the user has no concrete task yet, guide them: ask what they want to size or check, then follow
+sections 1 to 4 (the prompt `calcing_first_steps` starts the same dialog).
 
 An answer with `short_answer: true` is such a shortened answer. Present its main results, overall
 assessment, warnings and notes as they are; say that it is not the full result and pass on the links in
@@ -63,8 +78,9 @@ If the app's actions include `validate-input`, call that tool first; if they inc
 input. These are read-only. Fix reported problems with the user, then call the `solve` (or `study`)
 tool once.
 
-Calculating tools count against the user's calcing plan. Do not call them repeatedly to try
-variants unless the user asks for that.
+A calculation costs no credits. With `access` `free_calculations` each successful calculation uses one of
+the free full calculations: say so in one short sentence before calculating and go ahead only if the
+user agrees. Do not call calculating tools repeatedly to try variants unless the user asks for that.
 
 ## 4. Report the result
 
@@ -114,7 +130,9 @@ For a code not in this table, report it verbatim. If the connector itself is unr
   In a chat, request `'format': 'ascii'`. PDF, Word, Excel and HTML are too large for a chat; for these
   formats point the user to the app in the calcing interface at saas.calcing.de.
 - A report books its price once per calculation from the account's credits; further formats and
-  languages of the same calculation cost nothing. Tell the user before creating one. If the answer is
+  languages of the same calculation cost nothing. Before creating one, tell the user its price
+  (`report_credits` of the app in `calcing_account_status`; 0 = free, a calculation already paid by a
+  report or a batch row costs nothing again) and go ahead only if the user agrees. If the answer is
   `credits_exhausted`, follow section 5.
 
 To pass a result on to a second app, follow the `result-handoff` skill.
