@@ -47,14 +47,16 @@ calls it.
 ### Who can use it, and what it costs
 
 - Anyone using Claude can install the plugin. Installing it is free.
-- Calculations need a calcing account on saas.calcing.de: you sign in when you connect the connector.
-- Calculations through Claude **use no credits**. They require a plan, **Basic** or higher; there is
-  no separate quota for AI platforms (terms, section 10 (2)). Plans:
-  [saas.calcing.de/?plans=1](https://saas.calcing.de/?plans=1).
-- New accounts can try the connection while their first sign-in credit is valid and not used up;
-  calculations through Claude do not use it. After that, further calculations need a plan.
-- Without a valid first sign-in credit or plan, the tool answers with the error `trial_exhausted`
-  (with a link to the plan overview) and Claude reports it; nothing is calculated or estimated.
+- Without signing in, a calculation returns a **shortened answer** (main results, overall assessment,
+  warnings and notes); one limit applies to all users without an account.
+- With a free calcing account on saas.calcing.de, a number of **full calculations per calendar month**
+  is free; after that, calculations return the shortened answer again. A plan, **Basic** or higher,
+  gives full results. Plans: [saas.calcing.de/?plans=1](https://saas.calcing.de/?plans=1).
+- Calculations **use no credits**. Reports and licensed material data use credits of the account;
+  Claude asks before it unlocks paid material data.
+- Storing runs, reports and hand-offs need a plan; otherwise the tool answers with the error
+  `trial_exhausted` (with a link to the plan overview) and Claude reports it. Nothing is calculated or
+  estimated in its place.
 
 ## Example requests
 
@@ -125,9 +127,9 @@ written permission of CalcIng - Müller Engineering Solutions GmbH.
 Das Plugin verbindet Claude mit den Berechnungs-Apps von saas.calcing.de. Claude ermittelt die
 passende App, klärt fehlende Eingaben und Einheiten mit Ihnen, lässt die App prüfen und rechnen und
 gibt deren Ergebnis mit Warnungen und Herkunft wieder — ohne eigene Schätzwerte. Anmeldung mit Ihrem
-calcing-Konto (OAuth). Installieren kann jeder Claude-Nutzer; gerechnet wird nur mit Anmeldung und Plan
-(Testphase mit dem Erstanmeldungs-Guthaben, danach ab Plan Basic); Rechnungen über Claude
-verbrauchen keine Credits. Lizenz der Plugin-Dateien:
+calcing-Konto (OAuth), sobald ein Werkzeug sie braucht. Installieren kann jeder Claude-Nutzer. Ohne
+Anmeldung liefert eine Rechnung eine verkürzte Antwort, mit einem kostenlosen Konto sind einige Rechnungen
+je Kalendermonat voll, mit einem Plan ab Basic alle; Rechnungen verbrauchen keine Credits. Lizenz der Plugin-Dateien:
 MIT; Name und Logo „CalcIng“ sind nicht Teil der Lizenz. Widerruf unter
 **API & Skills → Verbundene KI-Plattformen**. Datenschutz: Abschnitt 2.8, AGB: § 10. Kontakt:
 info@calcing.de.
