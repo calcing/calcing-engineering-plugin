@@ -12,7 +12,13 @@ error and not to replace the result with an estimate of its own.
 ## What is included
 
 - **Connector** `calcing`: the remote MCP server `https://saas.calcing.de/mcp` (Streamable HTTP,
-  OAuth 2.1 sign-in with your calcing account).
+  OAuth 2.1 sign-in with your calcing account). It offers twelve tools: list the apps
+  (`calcing_list_apps`), read an app's input and result schema (`calcing_get_schema`), check inputs
+  (`calcing_check_input`), calculate (`calcing_calculate`), run a parameter study
+  (`calcing_parameter_study`), look up materials (`calcing_materials`), unlock licensed material data
+  (`calcing_materials_unlock`), calculate and store a run (`calcing_save_run`), create a report
+  (`calcing_report`), check and execute a result hand-off (`calcing_handoff_check`,
+  `calcing_handoff_execute`) and show the account status (`calcing_account_status`).
 - **Skill `engineering-calculation`**: guided calculation with any calcing app the connector
   lists. At the time of writing these are shafts and axles (DIN 743), parallel keys (DIN 6885 /
   DIN 6892), interference fits (DIN 7190-1), ISO fits (ISO 286), bolted joints (VDI 2230), rolling
@@ -21,7 +27,7 @@ error and not to replace the result with an estimate of its own.
   branches (EN 13941-1), axial fans, horizontal- and vertical-axis wind turbines, plus material lookup.
   The skill reads the current list from the connector instead of relying on a fixed set.
 - **Skill `result-handoff`**: passes the result of one app on as the input of the next app
-  (dry run first, then execute).
+  (check first, then execute).
 
 ## Setup
 
@@ -35,7 +41,8 @@ A consent page then asks **"Allow access for <platform>?"**, shows the provider,
 the list of actions the platform may perform on your behalf (for example "check inputs" or
 "calculate" per app), and notes that calculations through the platform use no credits. Select
 **Allow** to finish;
-you are returned to Claude. Without signing in, the connector offers no tools.
+you are returned to Claude. A tool that needs your account asks you to sign in when Claude first
+calls it.
 
 ### Who can use it, and what it costs
 
@@ -83,8 +90,8 @@ machine and stores nothing. When Claude calls a calcing tool, the plugin sends t
 (for example dimensions, loads, materials) to saas.calcing.de over HTTPS, together with the access
 granted at sign-in. The server returns the result, notes and error messages to Claude. Our server
 logs each call (time, app, action, result) to charge it to your plan. Details: privacy policy,
-section 2.8 ([saas.calcing.de/?legal=privacy](https://saas.calcing.de/?legal=privacy)); terms,
-section 10 ([saas.calcing.de/?legal=terms](https://saas.calcing.de/?legal=terms)). Claude processes
+section 2.8 ([saas.calcing.de/rechtliches/privacy.en.html](https://saas.calcing.de/rechtliches/privacy.en.html)); terms,
+section 10 ([saas.calcing.de/rechtliches/terms.en.html](https://saas.calcing.de/rechtliches/terms.en.html)). Claude processes
 your conversation under Anthropic's terms.
 
 You remain responsible for your inputs and for checking every result professionally before use.
@@ -96,10 +103,10 @@ the connector in Claude.
 
 ## Support
 
-- Documentation: [saas.calcing.de/?ki](https://saas.calcing.de/?ki)
+- Documentation: [saas.calcing.de/ki/index.en.html](https://saas.calcing.de/ki/index.en.html)
 - E-mail: info@calcing.de (also for security reports)
 - Provider: CalcIng - Müller Engineering Solutions GmbH, Gewerbepark 10a, 36160 Dipperz, Germany
-  ([imprint](https://saas.calcing.de/?legal=imprint))
+  ([imprint](https://saas.calcing.de/rechtliches/imprint.en.html))
 
 ## License
 
